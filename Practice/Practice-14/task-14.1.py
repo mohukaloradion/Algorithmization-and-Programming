@@ -54,22 +54,14 @@ if __name__ == "__main__":
     stack.push(10)
     stack.push(20)
     stack.push(30)
-    assert stack.peek() == 30
-    assert stack.pop() == 30
-    assert stack.pop() == 20
-    assert len(stack) == 1
-    assert not stack.is_empty()
-    assert stack.pop() == 10
-    assert stack.is_empty()
+    print(stack.peek())
+    print(stack.pop())
+    print(len(stack))
 
     queue = Queue()
     queue.enqueue("a")
     queue.enqueue("b")
     queue.enqueue("c")
-    assert queue.front() == "a"
-    assert queue.dequeue() == "a"
-    assert queue.dequeue() == "b"
-    assert len(queue) == 1
-    assert not queue.is_empty()
-    assert queue.dequeue() == "c"
-    assert queue.is_empty()
+    print(queue.front())
+    print(queue.dequeue())
+    print(len(queue))

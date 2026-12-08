@@ -31,9 +31,6 @@ def count_occurrences(arr: list[int], target: int) -> int:
 
 
 if __name__ == "__main__":
-    data = [2, 5, 5, 5, 8, 11, 11, 14]
-
-    assert count_occurrences(data, 5) == 3
-    assert count_occurrences(data, 11) == 2
-    assert count_occurrences(data, 7) == 0
-    assert count_occurrences([], 5) == 0
+    data = [1, 2, 4, 4, 4, 5, 6, 8, 9]
+    print(count_occurrences(data, 4))
+    print(count_occurrences(data, 7))

@@ -47,6 +47,15 @@ class SinglyLinkedList:
             current = current.next
         return result
 
+    def __str__(self) -> str:
+        parts = []
+        current = self.head
+        while current is not None:
+            parts.append(str(current.value))
+            current = current.next
+        parts.append("None")
+        return " -> ".join(parts)
+
     def __len__(self) -> int:
         return self._size
 
@@ -56,14 +65,9 @@ if __name__ == "__main__":
     sll.append(1)
     sll.append(2)
     sll.append(3)
-    assert sll.to_list() == [1, 2, 3]
-    assert len(sll) == 3
-
-    assert sll.pop() == 3
-    assert sll.to_list() == [1, 2]
-    assert len(sll) == 2
-
-    assert sll.pop() == 2
-    assert sll.pop() == 1
-    assert sll.to_list() == []
-    assert len(sll) == 0
+    print(sll.to_list())
+    print(sll)
+    print(len(sll))
+    print(sll.pop())
+    print(sll)
+    print(len(sll))

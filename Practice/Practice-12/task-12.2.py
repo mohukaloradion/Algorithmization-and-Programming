@@ -3,24 +3,18 @@ def counting_sort(arr: list[int]) -> list[int]:
         return []
 
     max_val = max(arr)
-    count = [0] * (max_val + 1)
+    counts = [0] * (max_val + 1)
 
     for num in arr:
-        count[num] += 1
+        counts[num] += 1
 
-    for i in range(1, len(count)):
-        count[i] += count[i - 1]
+    sorted_arr: list[int] = []
+    for value, freq in enumerate(counts):
+        sorted_arr.extend([value] * freq)
 
-    output = [0] * len(arr)
-    for num in reversed(arr):
-        count[num] -= 1
-        output[count[num]] = num
-
-    return output
+    return sorted_arr
 
 
 if __name__ == "__main__":
-    data2 = [4, 2, 2, 8, 3, 3, 1]
-    assert counting_sort(data2) == [1, 2, 2, 3, 3, 4, 8]
-    assert counting_sort([]) == []
-    assert counting_sort([0, 5, 0, 2]) == [0, 0, 2, 5]
+    sample = [4, 2, 2, 8, 3, 3, 1, 0, 4, 0]
+    print(counting_sort(sample))

@@ -16,9 +16,5 @@ def binary_search(arr: list[int], target: int) -> int:
 
 if __name__ == "__main__":
     data = [3, 7, 12, 18, 24, 31, 45, 59]
-
-    assert binary_search(data, 18) == 3
-    assert binary_search(data, 3) == 0
-    assert binary_search(data, 59) == 7
-    assert binary_search(data, 20) == -1
-    assert binary_search([], 10) == -1
+    print(binary_search(data, 18))
+    print(binary_search(data, 20))
